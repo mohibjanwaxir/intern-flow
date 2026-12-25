@@ -1,0 +1,11 @@
+const router = require("express").Router();
+const c = require("../controllers/taskController");
+const { protect, adminOnly } = require("../middleware/auth");
+router.use(protect);
+router.get("/", c.listTasks);
+router.get("/progress", c.getProgress);
+router.get("/progress/:userId", adminOnly, c.getProgress);
+router.post("/", adminOnly, c.createTask);
+router.put("/:id", adminOnly, c.updateTask);
+router.delete("/:id", adminOnly, c.deleteTask);
+module.exports = router;
